@@ -7,7 +7,10 @@ name = "fluxus"
 version = "0.1.0"
 description = "Personal market intelligence platform"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "httpx>=0.27,<1",
+    "python-dotenv>=1,<2",
+]
 
 [project.optional-dependencies]
 dev = [
