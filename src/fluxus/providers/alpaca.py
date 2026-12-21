@@ -2,7 +2,12 @@ import httpx
 
 
 class AlpacaClient:
-    def __init__(self, api_key: str, secret_key: str):
+    def __init__(
+        self,
+        api_key: str,
+        secret_key: str,
+        transport: httpx.BaseTransport | None = None,
+    ):
         self.base_url = "https://data.alpaca.markets/v2/"
         self._api_key = api_key
         self._secret_key = secret_key
@@ -11,6 +16,7 @@ class AlpacaClient:
             base_url=self.base_url,
             headers=self._build_headers(),
             timeout=30.0,
+            transport=transport,
         )
 
     def _build_headers(self) -> dict[str, str]:
