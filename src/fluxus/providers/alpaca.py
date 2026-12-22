@@ -1,4 +1,32 @@
+from datetime import UTC, datetime
+
 import httpx
+
+from fluxus.models.market_bar import MarketBar
+
+
+def normalize_alpaca_bars(raw_data: dict, timeframe: str) -> list[MarketBar]:    
+    normalized_bars = []
+    for symbol, bars in raw_data.items():
+        for bar in bars:
+            timestamp = datetime.fromisoformat(bar["t"])
+            # Leave naive timestamps for MarketBar to reject, without assuming local time.
+            if timestamp.tzinfo is not None:
+                timestamp = timestamp.astimezone(UTC)
+            normalized_bars.append(
+                MarketBar(
+                    symbol=symbol,
+                    timestamp=timestamp,
+                    timeframe=timeframe,
+                    open_price=bar["o"],
+                    high_price=bar["h"],
+                    low_price=bar["l"],
+                    close_price=bar["c"],
+                    volume=bar["v"],
+                    vwap=bar["vw"],
+                )
+            )
+    return normalized_bars
 
 
 class AlpacaClient:
