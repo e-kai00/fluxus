@@ -19,7 +19,7 @@ class Base(DeclarativeBase):
     pass
 
 
-class Instrument(Base):
+class InstrumentRecord(Base):
     __tablename__ = "instruments"
     __table_args__ = (UniqueConstraint("symbol", name="uq_instruments_symbol"),)
 

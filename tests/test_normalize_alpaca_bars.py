@@ -2,8 +2,8 @@ from datetime import UTC, datetime
 
 import pytest
 
-from fluxus.models.market_bar import MarketBar
 from fluxus.providers.alpaca import normalize_alpaca_bars
+from fluxus.schemas.market_bar import MarketBar
 
 RAW_BAR = {
     "t": "2024-01-02T15:00:00Z",

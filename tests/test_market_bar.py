@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from fluxus.models.market_bar import MarketBar
+from fluxus.schemas.market_bar import MarketBar
 
 VALID_BAR = {
     "symbol": "AAPL",

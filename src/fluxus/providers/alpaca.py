@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 
 import httpx
 
-from fluxus.models.market_bar import MarketBar
+from fluxus.schemas.market_bar import MarketBar
 
 
 def normalize_alpaca_bars(raw_data: dict, timeframe: str) -> list[MarketBar]:    
